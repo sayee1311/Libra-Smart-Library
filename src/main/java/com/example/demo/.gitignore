@@ -1,0 +1,25 @@
+# Java and Maven
+target/
+*.class
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Private configuration
+src/main/resources/application.properties
+
+# SSL certificates and private keys
+*.p12
+*.jks
+*.key
+*.pem
+
+# Logs
+*.log
+logs/

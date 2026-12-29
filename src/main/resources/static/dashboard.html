@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Libra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f7f2;
+    font-family: 'DM Sans', sans-serif;
+    color: #284b3c;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    background: #284b3c;
+    color: white;
+    padding: 30px 20px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 50px;
+}
+
+.sidebar a {
+    display: block;
+    color: #d0dbd0;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    background: #476c56;
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* WELCOME */
+.welcome {
+    background: #e9eee5;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #718174;
+    font-size: 14px;
+}
+
+/* HEADINGS */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* SEARCH */
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e4e8df;
+    border-radius: 10px;
+    background: white;
+    outline: none;
+    margin-bottom: 25px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search:focus {
+    border-color: #78947c;
+    box-shadow: 0 0 0 3px #284b3c12;
+}
+
+/* CATEGORY AND BOOK CARDS */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #edf0e9;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #263b3212;
+}
+
+.category.clickable {
+    cursor: pointer;
+}
+
+.category h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.category p {
+    color: #899187;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.category .icon {
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.book-info {
+    color: #718174;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* AVAILABILITY BADGES */
+.availability-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.available {
+    background: #e2f2e5;
+    color: #26723b;
+}
+
+.limited {
+    background: #fff1d6;
+    color: #9a6500;
+}
+
+.out-of-stock {
+    background: #fbe5e5;
+    color: #b52b2b;
+}
+
+/* BUTTONS */
+.back-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #284b3c;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.back-button:hover {
+    background: #476c56;
+}
+
+.borrow-button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #284b3c;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.borrow-button:hover {
+    background: #476c56;
+    transform: translateY(-2px);
+}
+
+.borrow-button:disabled {
+    background: #a5aaa5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BOOK DETAILS */
+.book-details-card {
+    background: white;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #edf0e9;
+    box-shadow: 0 10px 30px #263b3210;
+}
+
+.book-cover {
+    width: 120px;
+    height: 150px;
+    background: #e9eee5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.book-details-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.book-details-card p {
+    color: #718174;
+    font-size: 14px;
+    margin: 13px 0;
+}
+
+.message {
+    color: #899187;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/* FINE MANAGEMENT */
+.fine-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.fine-summary-card {
+    background: white;
+    border: 1px solid #edf0e9;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.fine-summary-card p {
+    color: #899187;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.fine-summary-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.fine-summary-card.unpaid h2 {
+    color: #b52b2b;
+}
+
+.fine-summary-card.paid h2 {
+    color: #26723b;
+}
+
+.fine-card {
+    background: white;
+    border: 1px solid #edf0e9;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.fine-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.fine-card p {
+    color: #718174;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.fine-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.fine-paid {
+    background: #e2f2e5;
+    color: #26723b;
+}
+
+.fine-unpaid {
+    background: #fbe5e5;
+    color: #b52b2b;
+}
+
+.refresh-button {
+    padding: 11px 18px;
+    border: 1px solid #284b3c;
+    border-radius: 9px;
+    background: white;
+    color: #284b3c;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.refresh-button:hover {
+    background: #e9eee5;
+}
+
+/* FINE RECEIPT BUTTON */
+.receipt-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: #284b3c;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: .2s;
+}
+
+.receipt-button:hover {
+    background: #476c56;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+@media(max-width: 700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 5px;
+    }
+
+    .main {
+        padding: 20px 12px;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .book-details-card {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">libra.</div>
+
+    <a href="#" class="active" onclick="showCategories()">⌂ Dashboard</a>
+    <a href="#books" onclick="showCategories()">▤ Browse Books</a>
+    <a href="#" onclick="showMyBooks()">▣ My Issued Books</a>
+    <a href="#" onclick="showBorrowingHistory()">📚 Borrowing History</a>
+    <a href="#" onclick="showMyFines()">₹ My Fines</a>
+    <a href="#" onclick="showProfile()">♡ My Profile</a>
+    <a href="#" onclick="showMyBooks()">My Borrowed Books</a>
+    <a href="index.html" onclick="localStorage.clear()">↪ Logout</a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <div class="topbar">
+        <h2>Student Dashboard</h2>
+
+        <div class="profile" id="profileName">
+            👤 Student
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+        <h1>Welcome to Libra! 📚</h1>
+        <p>Your next favourite book is waiting for you.</p>
+    </section>
+
+    <!-- BOOK SECTION -->
+    <section id="books">
+
+        <!-- CATEGORY PAGE -->
+        <div id="categoriesPage">
+
+            <h2 class="section-title">Explore Books</h2>
+
+            <input
+                class="search"
+                id="categorySearch"
+                type="text"
+                placeholder="Search books, authors or categories..."
+            >
+
+            <div class="categories" id="categoriesGrid">
+
+                <div class="category clickable"
+                     onclick="openCategory('Engineering')">
+                    <div class="icon">🎓</div>
+                    <h3>Engineering</h3>
+                    <p>All engineering branches</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Programming Language')">
+                    <div class="icon">💻</div>
+                    <h3>Programming Language</h3>
+                    <p>C, C++, Java, Python and more</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Science & Technology')">
+                    <div class="icon">🔬</div>
+                    <h3>Science & Technology</h3>
+                    <p>Discover science and innovation</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Fiction')">
+                    <div class="icon">📖</div>
+                    <h3>Fiction</h3>
+                    <p>Stories, novels and imagination</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Non-Fiction')">
+                    <div class="icon">📚</div>
+                    <h3>Non-Fiction</h3>
+                    <p>Real stories and knowledge</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Competitive Exams')">
+                    <div class="icon">🏆</div>
+                    <h3>Competitive Exams</h3>
+                    <p>GATE, UPSC, MPSC and more</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('Literature')">
+                    <div class="icon">📝</div>
+                    <h3>Literature</h3>
+                    <p>Poetry, drama and classics</p>
+                </div>
+
+                <div class="category clickable"
+                     onclick="openCategory('General Knowledge')">
+                    <div class="icon">🌍</div>
+                    <h3>General Knowledge</h3>
+                    <p>Expand your knowledge</p>
+                </div>
+
+            </div>
+
+            <p id="categoryMessage"
+               class="message"
+               style="display:none;">
+                No matching categories found.
+            </p>
+
+        </div>
+
+        <!-- BOOK RESULTS PAGE -->
+        <div id="bookResults" style="display:none;">
+
+            <button class="back-button" onclick="showCategories()">
+                ← Back to Categories
+            </button>
+
+            <h2 id="bookHeading"
+                class="section-title"
+                style="margin-top:25px;">
+                Books
+            </h2>
+
+            <select id="libraryFilter"
+                    class="search"
+                    onchange="filterByLibrary()">
+
+                <option value="">All Libraries</option>
+
+            </select>
+
+            <input
+                class="search"
+                id="bookSearch"
+                type="text"
+                placeholder="Search by book title or author..."
+                oninput="filterBooks()"
+            >
+
+            <div id="bookList" class="categories"></div>
+
+            <p id="bookMessage"
+               class="message"
+               style="display:none;">
+                No matching books found.
+            </p>
+
+        </div>
+
+        <!-- BOOK DETAILS PAGE -->
+        <div id="bookDetailsPage" style="display:none;">
+
+            <button class="back-button" onclick="backToBooks()">
+                ← Back to Books
+            </button>
+
+            <div class="book-details-card">
+
+                <div class="book-cover">📚</div>
+
+                <h2 id="detailTitle">Book Title</h2>
+
+                <p id="detailAuthor"></p>
+                <p id="detailCategory"></p>
+                <p id="detailLibrary"></p>
+                <p id="detailCopies"></p>
+                <p id="detailAvailability"></p>
+
+                <button
+                    class="borrow-button"
+                    id="borrowButton"
+                    onclick="requestBook()">
+                    Request to Borrow
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MY BORROWED BOOKS PAGE -->
+        <div id="myBooksPage" style="display:none;">
+
+            <button class="back-button" onclick="showCategories()">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="section-title" style="margin-top:25px;">
+                My Borrowed Books 📚
+            </h2>
+
+            <div id="myBooksList" class="categories"></div>
+
+            <p id="myBooksMessage" class="message">
+                Your borrowed books will appear here.
+            </p>
+
+        </div>
+
+        <!-- STUDENT PROFILE PAGE -->
+        <div id="profilePage" style="display:none;">
+
+            <button class="back-button" onclick="showCategories()">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="section-title" style="margin-top:25px;">
+                My Profile 👤
+            </h2>
+
+            <div class="category" id="profileDetails">
+                <p>Loading your profile...</p>
+            </div>
+
+        </div>
+
+        <!-- BORROWING HISTORY PAGE -->
+        <div id="historyPage" style="display:none;">
+
+            <button class="back-button" onclick="showCategories()">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="section-title" style="margin-top:25px;">
+                Borrowing History 📚
+            </h2>
+
+            <div id="historyList" class="categories"></div>
+
+            <p id="historyMessage" class="message">
+                Your borrowing history will appear here.
+            </p>
+
+        </div>
+
+        <!-- MY FINES PAGE -->
+        <div id="finesPage" style="display:none;">
+
+            <button class="back-button" onclick="showCategories()">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="section-title" style="margin-top:25px;">
+                My Fines 💰
+            </h2>
+
+            <p class="message" style="padding-top:0;">
+                Overdue fine rate: ₹10 per day.
+            </p>
+
+            <div class="fine-summary">
+
+                <div class="fine-summary-card">
+                    <p>Total Fine Amount</p>
+                    <h2 id="totalFine">₹0.00</h2>
+                </div>
+
+                <div class="fine-summary-card unpaid">
+                    <p>Unpaid Fine</p>
+                    <h2 id="unpaidFine">₹0.00</h2>
+                </div>
+
+                <div class="fine-summary-card paid">
+                    <p>Paid Fine</p>
+                    <h2 id="paidFine">₹0.00</h2>
+                </div>
+
+            </div>
+
+            <button class="refresh-button" onclick="showMyFines()">
+                ↻ Refresh Fine Details
+            </button>
+
+            <h2 class="section-title" style="font-size:21px;">
+                Fine History
+            </h2>
+
+            <div id="finesList"></div>
+
+            <p id="finesMessage" class="message">
+                Your fine details will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+<script>
+
+let currentBooks = [];
+let selectedBook = null;
+let libraryMap = {};
+
+/* DISPLAY STUDENT NAME */
+const studentName = localStorage.getItem("studentName");
+
+if (studentName) {
+    document.getElementById("profileName").textContent =
+        "👤 " + studentName;
+}
+
+/* LIBRARY INFORMATION */
+function getLibraryInfo(libraryId) {
+
+    const library = libraryMap[String(libraryId)];
+
+    if (library) {
+        return library;
+    }
+
+    return {
+        name: "Library",
+        address: "Address not available"
+    };
+}
+
+/* BOOK AVAILABILITY STATUS */
+function getAvailability(book) {
+
+    const available = Math.max(
+        0,
+        Number(book.availableCopies) || 0
+    );
+
+    if (available === 0) {
+        return {
+            text: "Out of Stock",
+            className: "out-of-stock",
+            message: "This book is currently unavailable."
+        };
+    }
+
+    if (available <= 2) {
+        return {
+            text: "Limited Availability",
+            className: "limited",
+            message: "Only a few copies are available."
+        };
+    }
+
+    return {
+        text: "Available",
+        className: "available",
+        message: "This book is available for borrowing."
+    };
+}
+
+/* ADVANCED BOOK SEARCH */
+const categorySearch = document.getElementById("categorySearch");
+
+let searchTimeout;
+
+categorySearch.addEventListener("input", function() {
+
+    const keyword = this.value.trim();
+
+    clearTimeout(searchTimeout);
+
+    if (keyword.length === 0) {
+
+        document.getElementById("categoriesPage").style.display = "block";
+        document.getElementById("bookResults").style.display = "none";
+
+        document.querySelectorAll("#categoriesGrid .category").forEach(card => {
+            card.style.display = "";
+        });
+
+        document.getElementById("categoryMessage").style.display = "none";
+
+        return;
+    }
+
+    searchTimeout = setTimeout(async function() {
+
+        document.getElementById("categoriesPage").style.display = "none";
+        document.getElementById("bookResults").style.display = "block";
+        document.getElementById("bookDetailsPage").style.display = "none";
+
+        document.getElementById("bookHeading").textContent =
+            "Search Results";
+
+        document.getElementById("bookList").innerHTML =
+            '<p class="message">Searching books...</p>';
+
+        document.getElementById("bookMessage").style.display = "none";
+
+        try {
+
+            const response = await fetch(
+                `/api/books/search/${encodeURIComponent(keyword)}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Search failed");
+            }
+
+            const books = await response.json();
+
+            currentBooks = books;
+
+            displayBooks(filterBookList());
+
+        } catch (error) {
+
+            document.getElementById("bookList").innerHTML = "";
+
+            document.getElementById("bookMessage").style.display = "block";
+
+            document.getElementById("bookMessage").textContent =
+                "Unable to search books. Please try again.";
+
+        }
+
+    }, 400);
+
+});
+
+/* OPEN CATEGORY */
+async function openCategory(categoryName) {
+
+    document.getElementById("categoriesPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "block";
+    document.getElementById("bookDetailsPage").style.display = "none";
+
+    const heading = document.getElementById("bookHeading");
+    const bookList = document.getElementById("bookList");
+    const bookSearch = document.getElementById("bookSearch");
+
+    heading.textContent = categoryName + " Books";
+    bookSearch.value = "";
+
+    document.getElementById("libraryFilter").value = "";
+
+    bookList.innerHTML = '<p class="message">Loading books...</p>';
+
+    document.getElementById("bookMessage").style.display = "none";
+
+    currentBooks = [];
+
+    try {
+
+        const response = await fetch(
+            `/api/books/category/${encodeURIComponent(categoryName)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch books");
+        }
+
+        const books = await response.json();
+
+        currentBooks = books;
+
+        displayBooks(currentBooks);
+
+    } catch (error) {
+
+        bookList.innerHTML = "";
+
+        document.getElementById("bookMessage").style.display = "block";
+
+        document.getElementById("bookMessage").textContent =
+            "Unable to load books. Please try again.";
+
+    }
+
+}
+
+/* DISPLAY BOOKS */
+function displayBooks(books) {
+
+    const bookList = document.getElementById("bookList");
+    const message = document.getElementById("bookMessage");
+
+    bookList.innerHTML = "";
+
+    if (books.length === 0) {
+
+        message.style.display = "block";
+        message.textContent = "No matching books found.";
+
+        return;
+    }
+
+    message.style.display = "none";
+
+    books.forEach(book => {
+
+        const card = document.createElement("div");
+        card.className = "category";
+        card.style.cursor = "pointer";
+
+        const title = document.createElement("h3");
+        title.textContent = book.bookTitle || "Untitled Book";
+
+        const author = document.createElement("p");
+        author.textContent = "Author: " + (book.author || "Unknown");
+
+        const copies = document.createElement("p");
+        copies.textContent =
+            "Available Copies: " +
+            (book.availableCopies ?? 0) +
+            " / " +
+            (book.totalCopies ?? 0);
+
+        const availability = getAvailability(book);
+
+        const badge = document.createElement("span");
+        badge.className =
+            "availability-badge " + availability.className;
+
+        badge.textContent = availability.text;
+
+        const libraryInfo = getLibraryInfo(book.libraryId);
+
+        const library = document.createElement("p");
+        library.className = "book-info";
+        library.textContent =
+            "Library: " + libraryInfo.name;
+
+        const address = document.createElement("p");
+        address.className = "book-info";
+        address.textContent =
+            "Address: " + libraryInfo.address;
+
+        const libraryId = document.createElement("p");
+        libraryId.className = "book-info";
+        libraryId.textContent =
+            "Library ID: " + book.libraryId;
+
+        const view = document.createElement("p");
+        view.textContent = "View Book Details →";
+
+        card.appendChild(title);
+        card.appendChild(author);
+        card.appendChild(copies);
+        card.appendChild(badge);
+        card.appendChild(library);
+        card.appendChild(address);
+        card.appendChild(libraryId);
+        card.appendChild(view);
+
+        card.addEventListener("click", function() {
+            openBookDetails(book);
+        });
+
+        bookList.appendChild(card);
+
+    });
+
+}
+
+/* FILTER BOOKS BY TITLE, AUTHOR AND LIBRARY */
+function filterBookList() {
+
+    const searchValue = document
+        .getElementById("bookSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const selectedLibrary =
+        document.getElementById("libraryFilter").value;
+
+    return currentBooks.filter(book => {
+
+        const title = (book.bookTitle || "").toLowerCase();
+        const author = (book.author || "").toLowerCase();
+
+        const matchesSearch =
+            title.includes(searchValue) ||
+            author.includes(searchValue);
+
+        const matchesLibrary =
+            selectedLibrary === "" ||
+            String(book.libraryId) === selectedLibrary;
+
+        return matchesSearch && matchesLibrary;
+
+    });
+
+}
+
+/* SEARCH BOOKS */
+function filterBooks() {
+    displayBooks(filterBookList());
+}
+
+/* FILTER BY LIBRARY */
+function filterByLibrary() {
+    displayBooks(filterBookList());
+}
+
+/* BACK TO CATEGORIES */
+function showCategories() {
+
+    document.getElementById("categoriesPage").style.display = "block";
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("myBooksPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "none";
+    document.getElementById("historyPage").style.display = "none";
+    document.getElementById("finesPage").style.display = "none";
+
+    document.getElementById("categorySearch").value = "";
+
+    document.querySelectorAll("#categoriesGrid .category").forEach(card => {
+        card.style.display = "";
+    });
+
+    document.getElementById("categoryMessage").style.display = "none";
+
+}
+
+/* OPEN BOOK DETAILS */
+function openBookDetails(book) {
+
+    selectedBook = book;
+
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "block";
+
+    document.getElementById("detailTitle").textContent =
+        book.bookTitle || "Unknown Book";
+
+    document.getElementById("detailAuthor").textContent =
+        "Author: " + (book.author || "Unknown");
+
+    document.getElementById("detailCategory").textContent =
+        "Category: " + (book.category || "Unknown");
+
+    const libraryInfo = getLibraryInfo(book.libraryId);
+
+    document.getElementById("detailLibrary").textContent =
+        "Library: " + libraryInfo.name +
+        " | Address: " + libraryInfo.address +
+        " | Library ID: " + book.libraryId;
+
+    document.getElementById("detailCopies").textContent =
+        "Total Copies: " +
+        (book.totalCopies ?? 0) +
+        " | Available Copies: " +
+        (book.availableCopies ?? 0);
+
+    const availability = getAvailability(book);
+
+    document.getElementById("detailAvailability").innerHTML =
+        '<span class="availability-badge ' +
+        availability.className + '">' +
+        availability.text +
+        '</span><br>' +
+        availability.message;
+
+    const borrowButton = document.getElementById("borrowButton");
+
+    borrowButton.disabled =
+        Number(book.availableCopies) <= 0;
+
+    borrowButton.textContent =
+        Number(book.availableCopies) <= 0
+        ? "Currently Unavailable"
+        : "Request to Borrow";
+
+}
+
+/* BACK TO BOOKS */
+function backToBooks() {
+
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "block";
+
+}
+
+/* REQUEST TO BORROW */
+async function requestBook() {
+
+    if (!selectedBook) {
+        alert("Please select a book!");
+        return;
+    }
+
+    const studentId = localStorage.getItem("studentId");
+
+    if (!studentId) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    if (Math.max(0, Number(selectedBook.availableCopies) || 0) <= 0) {
+        alert("Sorry! This book is currently unavailable.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/borrow/request", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                studentId: Number(studentId),
+                bookId: selectedBook.bookId
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Borrow request submitted successfully! ❤️");
+        } else {
+            alert(data.message || "Unable to submit request.");
+        }
+
+    } catch (error) {
+
+        alert("Something went wrong. Please try again.");
+
+    }
+
+}
+
+/* SHOW MY BORROWED BOOKS */
+async function showMyBooks() {
+
+    document.getElementById("categoriesPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "none";
+    document.getElementById("historyPage").style.display = "none";
+    document.getElementById("finesPage").style.display = "none";
+    document.getElementById("myBooksPage").style.display = "block";
+
+    const studentId = localStorage.getItem("studentId");
+    const list = document.getElementById("myBooksList");
+    const message = document.getElementById("myBooksMessage");
+
+    if (!studentId) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    list.innerHTML = "";
+    message.textContent = "Loading your borrowed books...";
+
+    try {
+
+        const response = await fetch(
+            `/api/borrow/my-books/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load books");
+        }
+
+        const books = await response.json();
+
+        list.innerHTML = "";
+
+        if (books.length === 0) {
+            message.textContent = "You haven't borrowed any books yet.";
+            return;
+        }
+
+        message.textContent = "";
+
+        books.forEach(book => {
+
+            const card = document.createElement("div");
+            card.className = "category";
+
+            card.innerHTML = `
+                <h3>Book ID: ${book.bookId}</h3>
+                <p>Issue Date: ${book.issueDate}</p>
+                <p>Due Date: ${book.dueDate}</p>
+                <p>Status: ${book.status}</p>
+
+                ${book.status === "ISSUED" ? `
+                    <button class="borrow-button"
+                            onclick="returnBook(${book.issueId})">
+                        Request Return
+                    </button>
+                ` : book.status === "RETURN_REQUESTED" ? `
+                    <p>⏳ Return Request Pending</p>
+                ` : `
+                    <p>✓ Book Returned</p>
+                `}
+            `;
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = "Unable to load borrowed books.";
+
+    }
+
+}
+
+/* SHOW STUDENT PROFILE */
+async function showProfile() {
+
+    document.getElementById("categoriesPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("myBooksPage").style.display = "none";
+    document.getElementById("historyPage").style.display = "none";
+    document.getElementById("finesPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "block";
+
+    const studentId = localStorage.getItem("studentId");
+    const details = document.getElementById("profileDetails");
+
+    details.innerHTML = "<p>Loading profile...</p>";
+
+    if (!studentId) {
+        details.innerHTML = "<p>Please login first.</p>";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/students/profile/${studentId}`
+        );
+
+        const student = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile");
+        }
+
+        details.innerHTML = `
+            <h3>${student.studentName}</h3>
+            <p><strong>Student ID:</strong> ${student.studentId}</p>
+            <p><strong>Email:</strong> ${student.email}</p>
+            <p><strong>Phone:</strong> ${student.phone || "Not added"}</p>
+
+            <button class="borrow-button" onclick="editPhone()">
+                Edit Phone Number
+            </button>
+
+            <p><strong>Department:</strong> ${student.department || "Not added"}</p>
+        `;
+
+    } catch (error) {
+
+        details.innerHTML = "<p>Unable to load your profile.</p>";
+
+    }
+
+}
+
+/* EDIT PHONE NUMBER */
+async function editPhone() {
+
+    const newPhone = prompt("Enter your new 10-digit phone number:");
+
+    if (!newPhone) return;
+
+    if (!/^[0-9]{10}$/.test(newPhone)) {
+        alert("Please enter a valid 10-digit phone number!");
+        return;
+    }
+
+    const studentId = localStorage.getItem("studentId");
+
+    try {
+
+        const response = await fetch(
+            `/api/students/profile/update-phone/${studentId}`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    phone: newPhone
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if (response.ok) {
+            showProfile();
+        }
+
+    } catch (error) {
+
+        alert("Unable to update phone number.");
+
+    }
+
+}
+
+/* SHOW BORROWING HISTORY */
+async function showBorrowingHistory() {
+
+    document.getElementById("categoriesPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("myBooksPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "none";
+    document.getElementById("finesPage").style.display = "none";
+    document.getElementById("historyPage").style.display = "block";
+
+    const studentId = localStorage.getItem("studentId");
+    const list = document.getElementById("historyList");
+    const message = document.getElementById("historyMessage");
+
+    list.innerHTML = "";
+    message.textContent = "Loading borrowing history...";
+
+    if (!studentId) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/borrow/my-books/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load history");
+        }
+
+        const records = await response.json();
+
+        if (records.length === 0) {
+            message.textContent = "No borrowing history found.";
+            return;
+        }
+
+        message.textContent = "";
+
+        records.forEach(book => {
+
+            const card = document.createElement("div");
+            card.className = "category";
+
+            card.innerHTML = `
+                <h3>Book ID: ${book.bookId}</h3>
+                <p>Issue Date: ${book.issueDate}</p>
+                <p>Due Date: ${book.dueDate}</p>
+                <p>Return Date: ${book.returnDate || "Not returned yet"}</p>
+                <p>Status: ${book.status}</p>
+            `;
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = "Unable to load borrowing history.";
+
+    }
+
+}
+
+/* FORMAT FINE AMOUNT */
+function formatFine(amount) {
+
+    return "₹" + (Number(amount) || 0).toFixed(2);
+
+}
+
+/* ESCAPE TEXT BEFORE ADDING IT TO RECEIPT HTML */
+function escapeReceiptText(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+/* GENERATE AND PRINT FINE PAYMENT RECEIPT */
+function downloadFineReceipt(fine) {
+
+    if (!fine || fine.finePaid !== true) {
+        alert("Receipt is available only for paid fines.");
+        return;
+    }
+
+    const studentName =
+        localStorage.getItem("studentName") || "Student";
+
+    const studentId =
+        localStorage.getItem("studentId") || "Not available";
+
+    const receiptNumber =
+        "LIBRA-FINE-" + fine.issueId;
+
+    const receiptDate =
+        new Date().toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    const safeName = escapeReceiptText(studentName);
+    const safeStudentId = escapeReceiptText(studentId);
+    const safeReceiptNumber = escapeReceiptText(receiptNumber);
+    const safeBookId = escapeReceiptText(fine.bookId);
+    const safeIssueId = escapeReceiptText(fine.issueId);
+    const safeDueDate = escapeReceiptText(fine.dueDate || "Not available");
+    const safeReturnDate = escapeReceiptText(fine.returnDate || "Not available");
+    const safeAmount = escapeReceiptText(formatFine(fine.fineAmount));
+    const safeReceiptDate = escapeReceiptText(receiptDate);
+
+    const receiptWindow = window.open("", "_blank", "width=850,height=700");
+
+    if (!receiptWindow) {
+        alert("Please allow pop-ups for Libra to print your receipt.");
+        return;
+    }
+
+    receiptWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+            <title>Fine Payment Receipt | Libra</title>
+
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 35px;
+                    background: #f8f7f2;
+                    color: #284b3c;
+                    font-family: Arial, sans-serif;
+                }
+
+                .receipt {
+                    max-width: 650px;
+                    margin: 20px auto;
+                    padding: 40px;
+                    background: white;
+                    border: 1px solid #e5e9e1;
+                    border-radius: 15px;
+                }
+
+                .brand {
+                    text-align: center;
+                    padding-bottom: 22px;
+                    border-bottom: 2px solid #284b3c;
+                }
+
+                .brand h1 {
+                    font-family: Georgia, serif;
+                    font-size: 42px;
+                    margin: 0;
+                    letter-spacing: 1px;
+                }
+
+                .brand p {
+                    color: #718174;
+                    font-size: 13px;
+                    margin-top: 8px;
+                }
+
+                .receipt-title {
+                    text-align: center;
+                    margin: 28px 0;
+                }
+
+                .receipt-title h2 {
+                    font-size: 21px;
+                    margin-bottom: 8px;
+                }
+
+                .paid-stamp {
+                    display: inline-block;
+                    color: #26723b;
+                    background: #e2f2e5;
+                    padding: 8px 18px;
+                    border-radius: 20px;
+                    font-weight: bold;
+                    font-size: 12px;
+                }
+
+                .details {
+                    margin-top: 25px;
+                }
+
+                .row {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 15px;
+                    padding: 14px 0;
+                    border-bottom: 1px solid #edf0e9;
+                    font-size: 14px;
+                }
+
+                .label {
+                    color: #718174;
+                }
+
+                .value {
+                    font-weight: bold;
+                    text-align: right;
+                    overflow-wrap: anywhere;
+                }
+
+                .amount {
+                    margin-top: 28px;
+                    padding: 22px;
+                    border-radius: 12px;
+                    background: #e9eee5;
+                    text-align: center;
+                }
+
+                .amount p {
+                    margin: 0 0 8px;
+                    color: #718174;
+                    font-size: 13px;
+                }
+
+                .amount h2 {
+                    font-family: Georgia, serif;
+                    font-size: 32px;
+                    margin: 0;
+                }
+
+                .footer {
+                    margin-top: 30px;
+                    text-align: center;
+                    color: #718174;
+                    font-size: 12px;
+                    line-height: 1.7;
+                }
+
+                .print-button {
+                    display: block;
+                    margin: 25px auto 0;
+                    padding: 13px 25px;
+                    border: none;
+                    border-radius: 8px;
+                    background: #284b3c;
+                    color: white;
+                    cursor: pointer;
+                    font-size: 14px;
+                }
+
+                @media print {
+                    body {
+                        background: white;
+                        padding: 0;
+                    }
+
+                    .receipt {
+                        border: none;
+                        box-shadow: none;
+                        margin: 0 auto;
+                    }
+
+                    .print-button {
+                        display: none;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="receipt">
+
+                <div class="brand">
+                    <h1>libra.</h1>
+                    <p>Smart Library Management System</p>
+                </div>
+
+                <div class="receipt-title">
+                    <h2>Fine Payment Receipt</h2>
+                    <span class="paid-stamp">✓ PAYMENT PAID</span>
+                </div>
+
+                <div class="details">
+
+                    <div class="row">
+                        <span class="label">Receipt Number</span>
+                        <span class="value">${safeReceiptNumber}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Receipt Date</span>
+                        <span class="value">${safeReceiptDate}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Student Name</span>
+                        <span class="value">${safeName}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Student ID</span>
+                        <span class="value">${safeStudentId}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Book ID</span>
+                        <span class="value">${safeBookId}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Issue ID</span>
+                        <span class="value">${safeIssueId}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Due Date</span>
+                        <span class="value">${safeDueDate}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">Return Date</span>
+                        <span class="value">${safeReturnDate}</span>
+                    </div>
+
+                </div>
+
+                <div class="amount">
+                    <p>Fine Amount Paid</p>
+                    <h2>${safeAmount}</h2>
+                </div>
+
+                <div class="footer">
+                    <p>This receipt confirms that the fine is marked as paid in Libra.</p>
+                    <p>Thank you for using Libra Smart Library Management System.</p>
+                    <p>Computer-generated receipt.</p>
+                </div>
+
+                <button class="print-button" onclick="window.print()">
+                    Download / Save as PDF
+                </button>
+
+            </div>
+
+        </body>
+        </html>
+    `);
+
+    receiptWindow.document.close();
+
+}
+
+/* SHOW MY FINES */
+async function showMyFines() {
+
+    document.getElementById("categoriesPage").style.display = "none";
+    document.getElementById("bookResults").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "none";
+    document.getElementById("myBooksPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "none";
+    document.getElementById("historyPage").style.display = "none";
+    document.getElementById("finesPage").style.display = "block";
+
+    const studentId = localStorage.getItem("studentId");
+
+    const list = document.getElementById("finesList");
+    const message = document.getElementById("finesMessage");
+
+    document.getElementById("totalFine").textContent = "₹0.00";
+    document.getElementById("unpaidFine").textContent = "₹0.00";
+    document.getElementById("paidFine").textContent = "₹0.00";
+
+    list.innerHTML = "";
+
+    if (!studentId) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    message.textContent = "Loading your fine details...";
+
+    try {
+
+        const response = await fetch(
+            `/api/borrow/my-fines/${studentId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load fine details");
+        }
+
+        const fines = await response.json();
+
+        let totalAmount = 0;
+        let unpaidAmount = 0;
+        let paidAmount = 0;
+
+        fines.forEach(fine => {
+
+            const amount = Number(fine.fineAmount) || 0;
+
+            totalAmount += amount;
+
+            if (fine.finePaid === true) {
+                paidAmount += amount;
+            } else {
+                unpaidAmount += amount;
+            }
+
+        });
+
+        document.getElementById("totalFine").textContent =
+            formatFine(totalAmount);
+
+        document.getElementById("unpaidFine").textContent =
+            formatFine(unpaidAmount);
+
+        document.getElementById("paidFine").textContent =
+            formatFine(paidAmount);
+
+        list.innerHTML = "";
+
+        if (fines.length === 0) {
+            message.textContent =
+                "Great! You currently have no fines. Keep returning books on time! 💚";
+            return;
+        }
+
+        message.textContent = "";
+
+        fines.forEach(fine => {
+
+            const card = document.createElement("div");
+            card.className = "fine-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                "📚 Book ID: " + fine.bookId;
+
+            const issue = document.createElement("p");
+            issue.textContent =
+                "Issue ID: " + fine.issueId;
+
+            const due = document.createElement("p");
+            due.textContent =
+                "Due Date: " + (fine.dueDate || "Not available");
+
+            const returned = document.createElement("p");
+            returned.textContent =
+                "Return Date: " + (fine.returnDate || "Not returned yet");
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Book Status: " + (fine.status || "Unknown");
+
+            const amount = document.createElement("p");
+            amount.textContent =
+                "Fine Amount: " + formatFine(fine.fineAmount);
+
+            const badge = document.createElement("span");
+
+            if (fine.finePaid === true) {
+
+                badge.className = "fine-badge fine-paid";
+                badge.textContent = "✓ PAID";
+
+            } else {
+
+                badge.className = "fine-badge fine-unpaid";
+                badge.textContent = "UNPAID";
+
+            }
+
+            card.appendChild(heading);
+            card.appendChild(issue);
+            card.appendChild(due);
+            card.appendChild(returned);
+            card.appendChild(status);
+            card.appendChild(amount);
+            card.appendChild(badge);
+
+            /* SHOW RECEIPT BUTTON ONLY WHEN FINE IS PAID */
+            if (fine.finePaid === true) {
+
+                const receiptButton = document.createElement("button");
+
+                receiptButton.className = "receipt-button";
+                receiptButton.textContent = "🧾 Download Fine Receipt";
+
+                receiptButton.addEventListener("click", function() {
+                    downloadFineReceipt(fine);
+                });
+
+                card.appendChild(receiptButton);
+
+            }
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent =
+            "Unable to load fine details. Please try again.";
+
+        console.error("Fine loading error:", error);
+
+    }
+
+}
+
+/* RETURN BOOK */
+async function returnBook(issueId) {
+
+    if (!confirm("Are you sure you want to return this book?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/borrow/return/${issueId}`,
+            { method: "PUT" }
+        );
+
+        const data = await response.json();
+
+        alert(
+            data.message ||
+            "Return request submitted! Please give the book to the librarian."
+        );
+
+        if (response.ok) {
+            showMyBooks();
+        }
+
+    } catch (error) {
+
+        alert("Unable to return book. Please try again.");
+
+    }
+
+}
+
+/* LOAD ALL LIBRARIES */
+function loadLibraries() {
+
+    fetch("/api/libraries")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Unable to load libraries");
+            }
+
+            return response.json();
+
+        })
+
+        .then(libraries => {
+
+            const dropdown = document.getElementById("libraryFilter");
+
+            dropdown.innerHTML =
+                '<option value="">All Libraries</option>';
+
+            libraries.forEach(library => {
+
+                libraryMap[String(library.libraryId)] = {
+                    name: library.libraryName,
+                    address: library.address
+                };
+
+                const option = document.createElement("option");
+
+                option.value = library.libraryId;
+
+                option.textContent =
+                    library.libraryName +
+                    " - " +
+                    library.address +
+                    " (ID: " +
+                    library.libraryId +
+                    ")";
+
+                dropdown.appendChild(option);
+
+            });
+
+        })
+
+        .catch(error => {
+            console.error("Error loading libraries:", error);
+        });
+
+}
+
+/* INITIALIZE */
+loadLibraries();
+
+</script>
+
+</body>
+</html>

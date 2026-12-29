@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Libra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8f7f2;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    max-width: 1000px;
+    width: 100%;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px #263b3212;
+}
+
+.left {
+    background: #284b3c;
+    color: white;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.left-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.left-content p {
+    color: #d0dbd0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.book {
+    font-size: 75px;
+    margin-bottom: 25px;
+}
+
+.left small {
+    color: #c1d0c2;
+}
+
+.right {
+    padding: 45px 55px;
+}
+
+.right h2 {
+    font-family: 'Playfair Display', serif;
+    color: #284b3c;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #899187;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    color: #46574b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e4e8df;
+    border-radius: 9px;
+    margin-bottom: 17px;
+    outline: none;
+    background: #fcfcfa;
+    font-size: 13px;
+}
+
+input:focus, select:focus {
+    border-color: #829477;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #284b3c;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #476c56;
+}
+
+.bottom {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #899187;
+}
+
+.bottom a {
+    color: #54745a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .left {
+        padding: 30px;
+        gap: 25px;
+    }
+
+    .left-content h1 {
+        font-size: 30px;
+    }
+
+    .book {
+        display: none;
+    }
+
+    .right {
+        padding: 35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div class="logo">libra.</div>
+
+        <div class="left-content">
+            <div class="book">📚</div>
+            <h1>Begin your next chapter.</h1>
+            <p>
+                Join our digital library community.
+                Create your account and discover
+                a smarter way to explore books.
+            </p>
+        </div>
+
+        <small>A smarter way to read.</small>
+    </div>
+
+    <div class="right">
+
+        <h2>Create account</h2>
+        <p class="subtitle">Register as a student to get started.</p>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Department</label>
+            <select id="department" required>
+                <option value="">Select department</option>
+                <option>Information Technology</option>
+                <option>Computer Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electronics Engineering</option>
+                <option>Other</option>
+            </select>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Create a password"
+                   minlength="8" required>
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const student = {
+        studentName: document.getElementById("studentName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        department: document.getElementById("department").value,
+        password: document.getElementById("password").value
+    };
+
+    try {
+        const response = await fetch("/api/students/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(student)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Registration successful! ❤️");
+            document.getElementById("registerForm").reset();
+        } else {
+            alert(result.message);
+        }
+
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+    }
+});
+</script>
+
+</body>
+</html>
