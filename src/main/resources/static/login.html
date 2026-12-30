@@ -1,293 +1,86 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | Libra</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="[https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap)" rel="stylesheet">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<style> * {     margin: 0;     padding: 0;     box-sizing: border-box; }  body {     min-height: 100vh;     background: #f8f7f2;     font-family: 'DM Sans', sans-serif;     display: flex;     justify-content: center;     align-items: center;     padding: 25px; }  .login-container {     display: grid;     grid-template-columns: 1fr 1fr;     max-width: 950px;     width: 100%;     min-height: 550px;     background: white;     border-radius: 25px;     overflow: hidden;     box-shadow: 0 15px 50px #263b3212; }  .left-panel {     background: #284b3c;     color: white;     padding: 55px 45px;     display: flex;     flex-direction: column;     justify-content: space-between; }  .logo {     font-family: 'Playfair Display', serif;     font-size: 32px; }  .left-content h1 {     font-family: 'Playfair Display', serif;     font-size: 43px;     line-height: 1.2;     margin-bottom: 20px; }  .left-content p {     color: #d0dbd0;     line-height: 1.8;     font-size: 14px; }  .book-icon {     font-size: 75px;     margin-bottom: 20px; }  .left-footer {     color: #c1d0c2;     font-size: 12px; }  .right-panel {     padding: 65px 55px;     display: flex;     flex-direction: column;     justify-content: center; }  .right-panel h2 {     font-family: 'Playfair Display', serif;     font-size: 35px;     color: #284b3c;     margin-bottom: 10px; }  .subtitle {     color: #899187;     font-size: 14px;     margin-bottom: 35px; }  label {     display: block;     color: #46574b;     font-size: 13px;     font-weight: 600;     margin-bottom: 9px; }  input, select {     width: 100%;     padding: 14px;     border: 1px solid #e4e8df;     border-radius: 10px;     margin-bottom: 22px;     outline: none;     font-size: 14px;     background: #fcfcfa; }  input:focus, select:focus {     border-color: #829477; }  .login-btn {     width: 100%;     padding: 15px;     background: #284b3c;     color: white;     border: none;     border-radius: 10px;     font-size: 15px;     cursor: pointer;     transition: .3s; }  .login-btn:hover {     background: #476c56; }  .signup-link {     text-align: center;     margin-top: 22px;     font-size: 13px;     color: #899187; }  .signup-link a {     color: #284b3c;     font-weight: 700;     text-decoration: none; }  .signup-link a:hover {     text-decoration: underline; }  .back-link {     text-align: center;     margin-top: 25px;     font-size: 13px; }  .back-link a {     color: #54745a;     text-decoration: none; }  #message {     font-size: 13px;     margin-top: 15px; }  @media(max-width: 700px) {     .login-container {         grid-template-columns: 1fr;     }      .left-panel {         min-height: 230px;         padding: 30px;     }      .left-content h1 {         font-size: 30px;     }      .book-icon {         display: none;     }      .left-footer {         margin-top: 20px;     }      .right-panel {         padding: 40px 28px;     } } </style>
 
-body {
-    min-height: 100vh;
-    background: #f8f7f2;
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
-
-.login-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    max-width: 950px;
-    width: 100%;
-    min-height: 550px;
-    background: white;
-    border-radius: 25px;
-    overflow: hidden;
-    box-shadow: 0 15px 50px #263b3212;
-}
-
-.left-panel {
-    background: #284b3c;
-    color: white;
-    padding: 55px 45px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-}
-
-.left-content h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 43px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-.left-content p {
-    color: #d0dbd0;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.book-icon {
-    font-size: 75px;
-    margin-bottom: 20px;
-}
-
-.left-footer {
-    color: #c1d0c2;
-    font-size: 12px;
-}
-
-.right-panel {
-    padding: 65px 55px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.right-panel h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 35px;
-    color: #284b3c;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #899187;
-    font-size: 14px;
-    margin-bottom: 35px;
-}
-
-label {
-    display: block;
-    color: #46574b;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 9px;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #e4e8df;
-    border-radius: 10px;
-    margin-bottom: 22px;
-    outline: none;
-    font-size: 14px;
-    background: #fcfcfa;
-}
-
-input:focus, select:focus {
-    border-color: #829477;
-}
-
-.login-btn {
-    width: 100%;
-    padding: 15px;
-    background: #284b3c;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.login-btn:hover {
-    background: #476c56;
-}
-
-.back-link {
-    text-align: center;
-    margin-top: 25px;
-    font-size: 13px;
-}
-
-.back-link a {
-    color: #54745a;
-    text-decoration: none;
-}
-
-#message {
-    font-size: 13px;
-    margin-top: 15px;
-}
-
-@media(max-width: 700px) {
-    .login-container {
-        grid-template-columns: 1fr;
-    }
-
-    .left-panel {
-        min-height: 230px;
-        padding: 30px;
-    }
-
-    .left-content h1 {
-        font-size: 30px;
-    }
-
-    .book-icon {
-        display: none;
-    }
-
-    .left-footer {
-        margin-top: 20px;
-    }
-
-    .right-panel {
-        padding: 40px 28px;
-    }
-}
-</style>
 </head>
 
 <body>
 
 <div class="login-container">
 
-    <div class="left-panel">
+```
+<div class="left-panel">
 
-        <div class="logo">libra.</div>
+    <div class="logo">libra.</div>
 
-        <div class="left-content">
-            <div class="book-icon">📚</div>
-            <h1>Welcome back to your world of books.</h1>
-            <p>
-                Your library journey continues here.
-                Discover knowledge, explore stories
-                and manage your reading experience.
-            </p>
-        </div>
-
-        <div class="left-footer">
-            A smarter way to read.
-        </div>
-
+    <div class="left-content">
+        <div class="book-icon">📚</div>
+        <h1>Welcome back to your world of books.</h1>
+        <p>
+            Your library journey continues here.
+            Discover knowledge, explore stories
+            and manage your reading experience.
+        </p>
     </div>
 
-    <div class="right-panel">
-
-        <h2>Sign in</h2>
-        <p class="subtitle">Enter your details to continue.</p>
-
-        <form id="loginForm">
-
-            <label for="username">Username / Email</label>
-            <input type="text" id="username"
-                   placeholder="Enter your username or email" required>
-
-            <label for="password">Password</label>
-            <input type="password" id="password"
-                   placeholder="Enter your password" required>
-
-            <label for="role">Login as</label>
-            <select id="role" required>
-                <option value="">Select your role</option>
-                <option value="admin">Admin</option>
-                <option value="student">Student</option>
-            </select>
-
-            <button type="submit" class="login-btn">
-                Sign In →
-            </button>
-
-            <p id="message"></p>
-
-        </form>
-
-        <div class="back-link">
-            <a href="index.html">← Back to Home</a>
-        </div>
-
+    <div class="left-footer">
+        A smarter way to read.
     </div>
 
 </div>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+<div class="right-panel">
 
-    const role = document.getElementById("role").value;
+    <h2>Sign in</h2>
+    <p class="subtitle">Enter your details to continue.</p>
 
-    if (role !== "student") {
-        document.getElementById("message").style.color = "#b56b43";
-        document.getElementById("message").textContent =
-            "Admin login will be available soon!";
-        return;
-    }
+    <form id="loginForm">
 
-    const loginData = {
-        email: document.getElementById("username").value,
-        password: document.getElementById("password").value
-    };
+        <label for="username">Username / Email</label>
+        <input type="text" id="username"
+               placeholder="Enter your username or email" required>
 
-    try {
-        const response = await fetch("/api/students/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(loginData)
-        });
+        <label for="password">Password</label>
+        <input type="password" id="password"
+               placeholder="Enter your password" required>
 
-        const result = await response.json();
+        <label for="role">Login as</label>
+        <select id="role" required>
+            <option value="">Select your role</option>
+            <option value="admin">Admin</option>
+            <option value="student">Student</option>
+        </select>
 
-        const message = document.getElementById("message");
+        <button type="submit" class="login-btn">
+            Sign In →
+        </button>
 
-        if (response.ok) {
-           localStorage.setItem("studentId", result.studentId);
-            localStorage.setItem("studentName", result.studentName);
-            message.style.color = "green";
-            message.textContent = "Welcome, " + result.studentName + "! ❤️";
-            window.location.href = "dashboard.html";
-        } else {
-            message.style.color = "#b56b43";
-            message.textContent = result.message;
-        }
+        <p id="message"></p>
 
-    } catch (error) {
-        document.getElementById("message").textContent =
-            "Something went wrong. Please try again.";
-    }
-});
-</script>
+    </form>
 
-</body>
-</html>
+    <div class="signup-link">
+        Don't have an account?
+        <a href="register.html">Create one →</a>
+    </div>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+</div>
+```
+
+</div>
+
+<script> document.getElementById("loginForm").addEventListener("submit", async function(event) {     event.preventDefault();      const role = document.getElementById("role").value;      if (role !== "student") {         document.getElementById("message").style.color = "#b56b43";         document.getElementById("message").textContent =             "Admin login will be available soon!";         return;     }      const loginData = {         email: document.getElementById("username").value,         password: document.getElementById("password").value     };      try {         const response = await fetch("/api/students/login", {             method: "POST",             headers: {                 "Content-Type": "application/json"             },             body: JSON.stringify(loginData)         });          const result = await response.json();          const message = document.getElementById("message");          if (response.ok) {             localStorage.setItem("studentId", result.studentId);             localStorage.setItem("studentName", result.studentName);             message.style.color = "green";             message.textContent = "Welcome, " + result.studentName + "! ❤️";             window.location.href = "dashboard.html";         } else {             message.style.color = "#b56b43";             message.textContent = result.message;         }      } catch (error) {         document.getElementById("message").textContent =             "Something went wrong. Please try again.";     } }); </script>
+
+</body> </html>
