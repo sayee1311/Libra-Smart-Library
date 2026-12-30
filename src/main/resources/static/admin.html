@@ -1600,25 +1600,25 @@ async function logoutAdmin() {
 
     }
 
-    window.location.replace("/admin-login.html");
-
+window.location.href = "/login.html";
 }
 
 
 // INITIAL LOAD
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", async function() {
+    try {
+        await api("/api/admin/session");
 
-    loadDashboard();
+        loadDashboard();
+        loadRequests();
+        loadReturns();
+        loadFineManagement();
+        loadAnalytics();
 
-    loadRequests();
-
-    loadReturns();
-
-    loadFineManagement();
-
-    loadAnalytics();
-
+    } catch (error) {
+        window.location.replace("/login.html");
+    }
 });
 
 </script>
